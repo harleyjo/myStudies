@@ -239,7 +239,6 @@
           <section class="card support-card" aria-labelledby="support-title">
             <h2 id="support-title">Real support, whenever you need it</h2>
             <p>For personal, wellbeing or urgent concerns, speak to your tutor or visit the Student Services team on campus.</p>
-            <a style="color: purples; text-decoration: dashed;" href="https://sites.google.com/gapps.suffolk.ac.uk/snc-early-help-portal">Early Help Portal</a>
           </section>
         </div>
       </div>
@@ -274,7 +273,7 @@
     const extraAssignments = document.querySelector("#extra-assignments");
     const assignmentProgress = document.querySelector("#assignment-progress");
     const assignmentCards = [...document.querySelectorAll(".assignment[data-assignment-id]")];
-    const assignmentStorageKey = "suffolk-new-college.assignment-progress.v1";
+    const assignmentStorageKey = "mystudies.assignment-progress.v1";
     let assignmentStorageIssue = "";
     let assignmentChangeHandlersAttached = false;
 
@@ -428,7 +427,7 @@
       renderedView = "checking";
       authShell.hidden = false;
       studentApp.hidden = true;
-      authMessage.textContent = "Checking your Suffolk account…";
+      authMessage.textContent = "Checking your myStudies account…";
       authRetry.hidden = true;
       authSignOut.hidden = true;
       clerkAuth.hidden = true;
@@ -498,7 +497,7 @@
       authSignOut.disabled = true;
       try {
         await clerkInstance.signOut();
-        authNotice = "You have been signed out. Sign in with an eligible Suffolk account.";
+        authNotice = "You have been signed out. ";
         await renderAuthState();
       } catch {
         authMessage.textContent = "Sign out did not complete. Please try again.";
@@ -512,7 +511,7 @@
     const chatMessages = document.querySelector("#chat-messages");
     const sendButton = chatForm.querySelector("button");
     const conversation = [
-      { role: "assistant", content: "Hi Jamie! What would you like a hand with today?" }
+      { role: "assistant", content: "Hi! What would you like a hand with today?" }
     ];
 
     function appendMessage(role, text, extraClass = "") {
@@ -549,9 +548,7 @@
         if (!response.ok) throw new Error(result.error || "The tutor could not reply. Please try again.");
         if (typeof result.reply !== "string" || !result.reply.trim()) throw new Error("The tutor returned an empty reply. Please try again.");
         conversation.push({ role: "assistant", content: result.reply });
-        pendingMessage.textContent = result.mock === true
-          ? `${result.mockReason === "rate_limit" ? "Mock study tip (free model rate limit reached)" : "Mock tutor reply (OpenRouter unavailable)"}: ${result.reply}`
-          : result.reply;
+        pendingMessage.textContent = result.reply;
         pendingMessage.classList.remove("pending");
         pendingMessage.classList.toggle("mock", result.mock === true);
       } catch (error) {

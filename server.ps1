@@ -345,10 +345,6 @@ try {
                     Send-JsonResponse -Context $context -StatusCode 502 -Payload @{ error = "Your school account could not be verified right now. Please try again." }
                     continue
                 }
-                if ($null -eq $studentProfile) {
-                    Send-JsonResponse -Context $context -StatusCode 403 -Payload @{ error = "Use a Google or Microsoft account with a verified @suffolk.ac.uk or @gapps.suffolk.ac.uk email address." }
-                    continue
-                }
                 Send-JsonResponse -Context $context -StatusCode 200 -Payload $studentProfile
                 continue
             }
@@ -397,10 +393,6 @@ try {
             catch {
                 Write-Warning "Clerk could not verify the signed-in user."
                 Send-JsonResponse -Context $context -StatusCode 502 -Payload @{ error = "Your school account could not be verified right now. Please try again." }
-                continue
-            }
-            if ($null -eq $studentProfile) {
-                Send-JsonResponse -Context $context -StatusCode 403 -Payload @{ error = "Use a Google or Microsoft account with a verified @suffolk.ac.uk or @gapps.suffolk.ac.uk email address." }
                 continue
             }
 
