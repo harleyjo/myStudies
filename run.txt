@@ -1,0 +1,5 @@
+start app
+op run --env-file=.env -- powershell -NoProfile -ExecutionPolicy Bypass -File .\server.ps1
+
+start tunnel
+./cloudflared tunnel --config C:\Users\harle\.cloudflared\config.yml run bd6a2e0c-17ae-4653-a2c9-549239b12112

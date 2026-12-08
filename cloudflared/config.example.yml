@@ -1,0 +1,9 @@
+tunnel: REPLACE_WITH_TUNNEL_UUID
+credentials-file: "C:\\Users\\REPLACE_WITH_WINDOWS_USERNAME\\.cloudflared\\REPLACE_WITH_TUNNEL_UUID.json"
+
+ingress:
+  - hostname: aws.harley.software
+    service: http://127.0.0.1:8000
+    originRequest:
+      httpHostHeader: 127.0.0.1:8000
+  - service: http_status:404
